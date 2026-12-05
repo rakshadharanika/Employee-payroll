@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Add employee | PayrollDesk{% endblock %}
+{% block page_heading %}Add employee{% endblock %}
+{% block content %}
+{% set form_title = 'Add employee' %}{% set submit_label = 'Save employee' %}{% set employee = none %}
+{% include "_employee_form.html" %}
+{% endblock %}

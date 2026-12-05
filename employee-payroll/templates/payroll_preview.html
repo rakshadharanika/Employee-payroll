@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}Payroll preview | PayrollDesk{% endblock %}{% block page_heading %}Payroll preview{% endblock %}
+{% block content %}
+<div class="content-heading"><div><h2>Review payroll</h2><p>Check the amounts before saving this payroll record.</p></div><a class="btn btn-outline-secondary" href="{{ url_for('payroll') }}">← Edit details</a></div>
+<div class="panel"><div class="preview-employee"><div><span class="muted">{{ p.employee_code }}</span><h4>{{ p.employee_name }}</h4><p>{{ p.department }} · {{ p.designation }}</p></div><div class="period-chip">{{ p.month|month_name }} {{ p.year }}</div></div>
+<div class="row g-4"><div class="col-lg-6"><h5 class="form-section-title">Earnings</h5><div class="amount-list">{% for label,key in [('Basic Salary','basic_salary'),('HRA','hra'),('DA','da'),('Other Allowances','other_allowances'),('Gross Salary','gross_salary')] %}<div class="amount-line {% if key == 'gross_salary' %}total-line{% endif %}"><span>{{ label }}</span><strong>{{ p[key]|inr }}</strong></div>{% endfor %}</div></div>
+<div class="col-lg-6"><h5 class="form-section-title">Deductions</h5><div class="amount-list">{% for label,key in [('PF','pf'),('Professional Tax','professional_tax'),('Other Deductions','other_deductions'),('Loss of Pay','lop_deduction'),('Total Deductions','total_deductions')] %}<div class="amount-line {% if key == 'total_deductions' %}total-line{% endif %}"><span>{{ label }}</span><strong>{{ p[key]|inr }}</strong></div>{% endfor %}</div></div></div>
+<div class="net-box"><span>NET SALARY PAYABLE</span><strong>{{ p.net_salary|inr }}</strong></div>
+<div class="form-actions"><form method="post" action="{{ url_for('save_payroll') }}"><button class="btn btn-primary" type="submit">Confirm & save payroll</button></form><a class="btn btn-light" href="{{ url_for('payroll') }}">Cancel</a></div>
+</div>{% endblock %}

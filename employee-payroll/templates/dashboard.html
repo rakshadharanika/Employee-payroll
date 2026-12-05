@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block title %}Dashboard | PayrollDesk{% endblock %}{% block page_heading %}Dashboard{% endblock %}
+{% block content %}
+<div class="welcome-row"><div><h2>Good day!</h2><p>Here’s what’s happening with your payroll.</p></div><a class="btn btn-primary" href="{{ url_for('payroll') }}">＋ Process payroll</a></div>
+<div class="row g-3 metric-row">
+  <div class="col-md-6 col-xl-3"><div class="metric-card"><div class="metric-label">TOTAL EMPLOYEES</div><div class="metric-value">{{ total_employees }}</div><div class="metric-note">People in your records</div></div></div>
+  <div class="col-md-6 col-xl-3"><div class="metric-card"><div class="metric-label">ACTIVE EMPLOYEES</div><div class="metric-value">{{ active_employees }}</div><div class="metric-note">Currently listed employees</div></div></div>
+  <div class="col-md-6 col-xl-3"><div class="metric-card"><div class="metric-label">THIS MONTH'S PAYROLL</div><div class="metric-value">{{ total_monthly|inr }}</div><div class="metric-note">Net salary processed this month</div></div></div>
+  <div class="col-md-6 col-xl-3"><div class="metric-card"><div class="metric-label">PAYROLL PROCESSED</div><div class="metric-value">{{ total_processed }}</div><div class="metric-note">Saved payroll records</div></div></div>
+</div>
+<div class="row g-4 mt-1">
+ <div class="col-lg-7"><div class="panel"><div class="panel-heading"><div><h5>Recent payroll</h5><p>Latest saved transactions</p></div><a href="{{ url_for('payslips') }}">View all →</a></div>
+ {% if recent_payrolls %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Employee</th><th>Period</th><th>Net salary</th><th></th></tr></thead><tbody>{% for p in recent_payrolls %}<tr><td><strong>{{ p.employee_name }}</strong><small class="d-block muted">{{ p.employee_code }}</small></td><td>{{ p.month|month_name }} {{ p.year }}</td><td class="fw-semibold">{{ p.net_salary|inr }}</td><td><a href="{{ url_for('view_payslip', payroll_id=p.id) }}">View</a></td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state">No payroll processed yet. Start by processing your first payroll.</div>{% endif %}
+ </div></div>
+ <div class="col-lg-5"><div class="panel"><div class="panel-heading"><div><h5>Monthly summary</h5><p>Latest payroll periods</p></div></div>
+ {% if monthly_summary %}<div class="summary-list">{% for item in monthly_summary %}<div class="summary-line"><span>{{ item.month|month_name }} {{ item.year }}</span><strong>{{ item.total|inr }}</strong></div>{% endfor %}</div>{% else %}<div class="empty-state">Your monthly summary will appear here after payroll is saved.</div>{% endif %}</div></div>
+</div>
+<div class="panel mt-4"><div class="panel-heading"><div><h5>Recently added employees</h5><p>Your latest employee records</p></div><a href="{{ url_for('employees') }}">Manage employees →</a></div>
+{% if recent_employees %}<div class="table-responsive"><table class="table align-middle"><thead><tr><th>Employee</th><th>Department</th><th>Designation</th><th>Joined</th></tr></thead><tbody>{% for e in recent_employees %}<tr><td><strong>{{ e.name }}</strong><small class="d-block muted">{{ e.employee_code }}</small></td><td>{{ e.department }}</td><td>{{ e.designation }}</td><td>{{ e.joining_date.strftime('%d %b %Y') }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state">No employees yet. <a href="{{ url_for('add_employee') }}">Add your first employee</a>.</div>{% endif %}</div>
+{% endblock %}

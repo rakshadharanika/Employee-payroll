@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Payroll | PayrollDesk{% endblock %}{% block page_heading %}Payroll processing{% endblock %}
+{% block content %}
+<div class="content-heading"><div><h2>Process payroll</h2><p>Choose an employee and calculate their monthly salary.</p></div></div>
+{% if not employees %}<div class="panel empty-state">You need to <a href="{{ url_for('add_employee') }}">add an employee</a> before processing payroll.</div>{% else %}
+<form method="post" class="panel form-panel" id="payrollForm">
+ <h5 class="form-section-title">Payroll period</h5><div class="row g-3">
+ <div class="col-md-6"><label class="form-label">Employee *</label><select class="form-select" name="employee_id" id="employeeSelect" required><option value="">Select employee</option>{% for e in employees %}<option value="{{ e.id }}">{{ e.employee_code }} — {{ e.name }}</option>{% endfor %}</select></div>
+ <div class="col-md-3"><label class="form-label">Month *</label><select class="form-select" name="month" required>{% for m in range(1,13) %}<option value="{{ m }}" {% if m == current_month %}selected{% endif %}>{{ m|month_name }}</option>{% endfor %}</select></div>
+ <div class="col-md-3"><label class="form-label">Year *</label><input class="form-control" type="number" name="year" min="2000" max="2100" value="{{ current_year }}" required></div>
+ </div><hr><h5 class="form-section-title">Attendance details</h5><div class="row g-3">
+ <div class="col-md-4"><label class="form-label">Working days *</label><input class="form-control" type="number" min="1" max="31" name="working_days" id="workingDays" value="26" required></div>
+ <div class="col-md-4"><label class="form-label">Paid days *</label><input class="form-control" type="number" min="0" max="31" name="paid_days" id="paidDays" value="26" required></div>
+ <div class="col-md-4"><label class="form-label">Loss of pay days *</label><input class="form-control" type="number" min="0" max="31" name="lop_days" id="lopDays" value="0" required></div>
+ </div><div class="form-hint mt-3">Paid days + loss of pay days must equal working days. Salary components are taken from the selected employee’s profile.</div>
+ <div class="form-actions"><button class="btn btn-primary" type="submit">Calculate & preview →</button></div>
+</form>{% endif %}{% endblock %}
